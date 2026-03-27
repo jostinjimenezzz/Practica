@@ -1,7 +1,7 @@
 package proyecto.practica.documentos.security;
 
-import org.example.prestamoform.data.UsuarioRepository;
-import org.example.prestamoform.logic.Usuario;
+import proyecto.practica.documentos.logic.Usuario;
+import proyecto.practica.documentos.data.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
