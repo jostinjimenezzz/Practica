@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/springsecurity6">
+
+<head th:fragment="head">
+    <title>Certificaciones</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css" type="text/css">
+</head>
+
+<header th:fragment="header">
+    <div>
+        <img class="logo" src="/images/logo.png"/>
+    </div>
+    <div>
+        <h1>Registro Nacional</h1>
+        <p>República de Costa Rica</p>
+        <p>Sistema de Certificaciones e Informes Digitales</p>
+    </div>
+</header>
+
+<nav th:fragment="nav">
+    <ul class="Menu">
+        <li><a href="/">INICIO</a></li>
+        <th:block sec:authorize="isAuthenticated()">
+            <li><a href="/presentation/documentos/show">DOCUMENTOS</a></li>
+            <li>
+                <a sec:authentication="name"></a>
+                <ul>
+                    <li><a href="/logout">LOGOUT</a></li>
+                </ul>
+            </li>
+        </th:block>
+    </ul>
+</nav>
+
+<footer th:fragment="footer">
+    <div>Todos los derechos reservados · 2013 · Registro Nacional · San José, Curridabat.</div>
+</footer>
+
+</html>

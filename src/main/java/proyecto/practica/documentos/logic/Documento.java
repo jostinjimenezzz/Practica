@@ -22,8 +22,47 @@ public class Documento {
     @Column(name = "timbres")
     private Float timbres;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "tipo")
     private Tipo tipo;
 
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public void setMonto(Float monto) {
+        this.monto = monto;
+    }
+
+    public void setTimbres(Float timbres) {
+        this.timbres = timbres;
+    }
+
+    public void setTipo(Tipo tipo) {
+        this.tipo = tipo;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public Float getMonto() {
+        return monto;
+    }
+
+    public Float getTimbres() {
+        return timbres;
+    }
+
+    public Tipo getTipo() {
+        return tipo;
+    }
 }

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/springsecurity6">
+
+<head th:replace="~{/presentation/fragments :: head}"></head>
+
+<body>
+<header th:replace="~{/presentation/fragments :: header}"></header>
+<nav th:replace="~{/presentation/fragments :: nav}"></nav>
+
+<main>
+    <!-- Login: solo visible si no hay usuario activo -->
+    <div sec:authorize="isAnonymous()">
+        <div class="form">
+            <form action="/login" method="post">
+                <div class="section">INGRESO PARA USUARIOS REGISTRADOS</div>
+                <div>
+                    <div class="label">Correo electrónico</div>
+                    <div class="field">
+                        <input type="text" name="username" placeholder="Email del usuario"/>
+                    </div>
+                </div>
+                <div>
+                    <div class="label">Contraseña</div>
+                    <div class="field">
+                        <input type="password" name="password" placeholder="Clave del usuario"/>
+                    </div>
+                </div>
+                <div class="section">
+                    <input type="submit" value="Ingresar" class="button"/>
+                </div>
+            </form>
+            <div th:if="${param.error != null}" class="error">
+                <p>Credenciales incorrectas</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenido de inicio -->
+    <div class="contenido">
+        <h2>INICIO</h2>
+        <p>Bienvenido al Sistema de Certificaciones e Informes Digitales en línea del Registro Nacional</p>
+
+        <h3>Nuestra Misión:</h3>
+        <p>El Registro Nacional de Costa Rica es la Institución Pública, rectora y responsable de la
+            actividad registral y geoespacial; protege los derechos inscritos de personas físicas y jurídicas,
+            ofreciendo servicios de calidad y seguridad jurídica a los usuarios.</p>
+
+        <h3>Nuestra Visión:</h3>
+        <p>Fortalecer la seguridad jurídica y el liderazgo en la prestación de servicios calidad
+            e innovadores, en armonía con el ambiente.</p>
+    </div>
+</main>
+
+<footer th:replace="~{/presentation/fragments :: footer}"></footer>
+</body>
+</html>

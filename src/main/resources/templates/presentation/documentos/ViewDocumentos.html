@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/springsecurity6">
+
+<head th:replace="~{/presentation/fragments :: head}"></head>
+
+<body>
+<header th:replace="~{/presentation/fragments :: header}"></header>
+<nav th:replace="~{/presentation/fragments :: nav}"></nav>
+
+<main>
+
+    <!-- Sección DOCUMENTOS -->
+    <div class="seccion">
+        <div class="section">DOCUMENTOS</div>
+        <p>Por favor seleccione el tipo de documento que desee y luego presione "Ir".
+            Una vez elegido el documento, por favor presione el botón de agregar.</p>
+
+        <!-- Formulario de filtro por tipo -->
+        <form method="POST" action="/presentation/documentos/filtrar"
+              th:object="${tipoSeleccionado}">
+            <label>Tipo de Documento</label>
+            <select th:field="*{id}">
+                <option value="">-- Seleccione --</option>
+                <option th:each="t : ${tiposList}"
+                        th:value="${t.id}"
+                        th:text="${t.nombre}">
+                </option>
+            </select>
+            <input type="submit" value="Ir" class="button"/>
+        </form>
+
+        <!-- Tabla de documentos filtrados -->
+        <div th:if="${documentosList != null}">
+            <table>
+                <thead>
+                <tr>
+                    <th>Documento</th>
+                    <th>Precio</th>
+                    <th>Agregar</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="d : ${documentosList}">
+                    <td th:text="${d.descripcion}"></td>
+                    <td th:text="${d.monto + d.timbres}"></td>
+                    <td>
+                        <a th:href="@{/presentation/documentos/agregar/{id}(id=${d.id})}"
+                           class="button">+</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Sección MIS DOCUMENTOS -->
+    <div class="seccion">
+        <div class="section">MIS DOCUMENTOS</div>
+        <p>Este es el detalle de sus documentos. Recuerde que puede agregar otros
+            o aumentar la cantidad de uno volviendo a agregarlo.</p>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Descripción</th>
+                <th>Monto</th>
+                <th>Timbres</th>
+                <th>Cantidad</th>
+                <th>Monto Total</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="l : ${misDocumentosList}">
+                <td th:text="${l.documento.descripcion}"></td>
+                <td th:text="${l.documento.monto}"></td>
+                <td th:text="${l.documento.timbres}"></td>
+                <td th:text="${l.cantidad}"></td>
+                <td th:text="${(l.documento.monto + l.documento.timbres) * l.cantidad}"></td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+                <td colspan="4">Total</td>
+                <td th:text="${#aggregates.sum(misDocumentosList.![
+                        (documento.monto + documento.timbres) * cantidad])}">
+                </td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>
+
+</main>
+
+<footer th:replace="~{/presentation/fragments :: footer}"></footer>
+</body>
+</html>

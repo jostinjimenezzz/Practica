@@ -15,25 +15,17 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(customizer -> customizer
-                        .requestMatchers("/", "/presentation/prestamos/list",
-                                "/presentation/prestamos/search",
-                                "/css/**", "/images/**").permitAll()
-                        .requestMatchers("/presentation/prestamos/show",
-                                "/presentation/prestamos/create",
-                                "/presentation/prestamos/edit/**",
-                                "/presentation/prestamos/delete/**",
-                                "/presentation/prestamos/update").hasAuthority("ADM")
+                        .requestMatchers("/", "/css/**", "/images/**").permitAll()
                         .anyRequest().authenticated()
                 ).formLogin(customizer -> customizer
-                        .loginPage("/login")
+                        .loginPage("/")                          // la página que muestra el form
+                        .loginProcessingUrl("/login")            // la URL que procesa el POST
                         .permitAll()
-                        .defaultSuccessUrl("/presentation/prestamos/list")
+                        .defaultSuccessUrl("/presentation/documentos/show")
                 ).logout(customizer -> customizer
                         .permitAll()
                         .logoutSuccessUrl("/")
-                ).exceptionHandling(customizer -> customizer
-                        .accessDeniedPage("/notAuthorized")
-                ).csrf( customizer -> customizer.disable());
+                ).csrf(customizer -> customizer.disable());
         return http.build();
     }
 
